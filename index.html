@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somo MD - Global Digital Marketplace</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-wrapper" onclick="window.router.push('home')">
+                <span class="logo-text">SOMO <span class="accent">MD</span></span>
+            </div>
+            
+            <nav class="main-nav" id="main-nav">
+                <button data-t="nav_home" onclick="window.router.push('home')">Home</button>
+                <button data-t="nav_browse" onclick="window.router.push('marketplace')">Browse</button>
+                <button data-t="nav_publish" onclick="window.router.push('publish')">Publish</button>
+                <button data-t="nav_about" onclick="window.router.push('about')">About</button>
+                <button data-t="nav_policies" onclick="window.router.push('policies')">Policies</button>
+            </nav>
+
+            <div class="header-actions">
+                <select id="lang-selector" class="lang-dropdown">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                    <option value="de">Deutsch</option>
+                    <option value="zh">中文</option>
+                    <option value="ru">Русский</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="pt">Português</option>
+                    <option value="tr">Türkçe</option>
+                </select>
+                
+                <div id="auth-buttons" class="auth-buttons">
+                    <button class="btn btn-outline btn-sm" data-t="nav_login" onclick="window.router.push('login')">Login</button>
+                    <button class="btn btn-primary btn-sm" data-t="nav_register" onclick="window.router.push('register')">Register</button>
+                </div>
+                
+                <div id="user-profile" class="user-profile hidden">
+                    <span id="display-username" class="username" style="font-weight: 700; margin-right: 10px;"></span>
+                    <button class="btn btn-icon" onclick="window.auth.logout()">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </div>
+
+                <button class="menu-toggle" onclick="window.ui.toggleMobileMenu()">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="app-container">
+        <!-- Views dynamically injected here -->
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="logo-wrapper" onclick="window.router.push('home')" style="margin-bottom: 20px;">
+                <span class="logo-text">SOMO <span class="accent">MD</span></span>
+            </div>
+            <p data-t="footer_text">Somo MD - Empowering global creators.</p>
+            <div class="footer-links">
+                <span onclick="window.router.push('policies')" data-t="nav_policies">Policies</span>
+                <span onclick="window.router.push('about')" data-t="nav_about">About</span>
+                <span onclick="window.router.push('marketplace')" data-t="nav_browse">Marketplace</span>
+            </div>
+            <p style="margin-top: 40px; color: #333; font-size: 0.8rem;">&copy; 2024 Somo MD. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal-container" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 id="modal-title"></h2>
+            <p id="modal-body" style="margin-top: 15px; color: var(--text-muted);"></p>
+            <div id="modal-extra"></div>
+            <div class="modal-actions">
+                <button id="modal-close" class="btn btn-outline" data-t="modal_close">Close</button>
+                <button id="modal-confirm" class="btn btn-primary" data-t="modal_confirm_btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notification-container" class="notification-area"></div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
